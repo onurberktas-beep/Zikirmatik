@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pratik Zikirmatik - Online Zikir Çek</title>
+    
+    <!-- Monetag Doğrulama Kodu -->
+    <meta name="monetag" content="8497088375f6193a68222b4f5768cc24">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .counter-display {
+            background: #0f2027;
+            background: linear-gradient(to right, #203a43, #0f2027);
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 3.5rem;
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+            color: #00ffcc;
+            margin-bottom: 25px;
+            border: 3px solid #10b981;
+            box-shadow: inset 0 0 15px rgba(0, 255, 204, 0.4);
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+        }
+
+        .btn-click {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #10b981 0%, #047857 100%);
+            border: 8px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3), inset 0 4px 6px rgba(255,255,255,0.4);
+            transition: all 0.1s ease;
+            margin-bottom: 25px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .btn-click:active {
+            transform: scale(0.95);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+            background: radial-gradient(circle, #059669 0%, #065f46 100%);
+        }
+
+        .control-row {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+        }
+
+        .btn-control {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            color: white;
+        }
+
+        .btn-reset {
+            background-color: #ef4444;
+        }
+
+        .btn-reset:hover {
+            background-color: #dc2626;
+        }
+
+        .btn-save {
+            background-color: #3b82f6;
+        }
+
+        .btn-save:hover {
+            background-color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Pratik Zikirmatik</h1>
+        
+        <div class="counter-display" id="counter">0</div>
+        
+        <button class="btn-click" id="clickBtn">ZİKİR</button>
+        
+        <div class="control-row">
+            <button class="btn-control btn-reset" id="resetBtn">Sıfırla</button>
+            <button class="btn-control btn-save" id="saveBtn">Kaydet</button>
+        </div>
+    </div>
+
+    <script>
+        const counterDisplay = document.getElementById('counter');
+        const clickBtn = document.getElementById('clickBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const saveBtn = document.getElementById('saveBtn');
+
+        // Tarayıcı hafızasından eski sayıyı yükle (varsa)
+        let count = parseInt(localStorage.getItem('zikirCount')) || 0;
+        counterDisplay.textContent = count;
+
+        // Tıklama butonu tetikleyicisi
+        clickBtn.addEventListener('click', () => {
+            count++;
+            counterDisplay.textContent = count;
+            // Titreşim desteği olan cihazlar için hafif titreşim
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+        });
+
+        // Sıfırlama butonu
+        resetBtn.addEventListener('click', () => {
+            if (confirm('Zikri sıfırlamak istediğinize emin misiniz?')) {
+                count = 0;
+                counterDisplay.textContent = count;
+                localStorage.removeItem('zikirCount');
+            }
+        });
+
+        // Kaydetme butonu
+        saveBtn.addEventListener('click', () => {
+            localStorage.setItem('zikirCount', count);
+            alert('Zikriniz başarıyla tarayıcıya kaydedildi!');
+        });
+    </script>
+</body>
+</html>
